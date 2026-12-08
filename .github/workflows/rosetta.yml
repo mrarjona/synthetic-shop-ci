@@ -1,0 +1,127 @@
+# Proof of concept: draw every pull request with Rosetta, from its sources, and show the diagram on it.
+# One drawing per profile: each PNG is embedded in the description, kept up to date, and each interactive viewer is served by GitHub Pages
+# from the branch rosetta-diagrams. Needs the secret ROSETTA_TOKEN, a token that may read mrarjona/rosetta.
+name: rosetta
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write        # push the drawing to the branch rosetta-diagrams
+  pull-requests: write   # comment on the pull request
+
+concurrency:
+  group: rosetta-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    # Pull requests from forks get no secrets and a read-only token: skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out Rosetta
+        uses: actions/checkout@v4
+        with:
+          repository: mrarjona/rosetta
+          ref: develop
+          token: ${{ secrets.ROSETTA_TOKEN }}
+          path: rosetta
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: rosetta/package-lock.json
+
+      - name: Install Rosetta
+        run: npm ci --no-audit --no-fund
+        working-directory: rosetta
+
+      # The profiles given with --profile are read from the base branch, as the profile of the repository is
+      # read from the merge base, so that a pull request cannot change how it is drawn.
+      - name: Check out the profiles of the base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: repo
+          sparse-checkout: .rosetta
+
+      # One drawing per line: a folder, a title, and the options of rosetta draw. With no --profile, Rosetta
+      # draws with the profile of the repository, .rosetta/profile.yaml of the merge base.
+      - name: Draw the pull request
+        run: |
+          cat > drawings.txt <<'EOF'
+          components|Components, in the notation of the shop|
+          services|Services in lanes, and their HTTP calls|--profile ../../repo/.rosetta/services.yaml
+          EOF
+          while IFS='|' read -r name title options; do
+            mkdir -p "work/$name" && (cd "work/$name" &&
+              node ../../rosetta/src/cli.ts draw "${{ github.server_url }}/${{ github.repository }}/pull/$PR" $options --no-progress < /dev/null)
+          done < drawings.txt
+
+      - name: Publish the drawings to rosetta-diagrams
+        run: |
+          dir="pr-$PR/${SHA::7}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" rosetta-diagrams >/dev/null; then
+            git clone -q --depth 1 --branch rosetta-diagrams "$url" pages
+          else
+            git init -q -b rosetta-diagrams pages && git -C pages remote add origin "$url"
+            touch pages/.nojekyll
+          fi
+          while IFS='|' read -r name title options; do
+            mkdir -p "pages/$dir/$name" && cp "work/$name/rosetta-out/"* "pages/$dir/$name/"
+          done < drawings.txt
+          (cd pages && git add -A && git commit -q -m "Draw #$PR at ${SHA::7}" && git push -q origin rosetta-diagrams)
+
+      - name: Put the diagrams in the description of the pull request
+        env:
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          dir="pr-$PR/${SHA::7}"
+          owner="${{ github.repository_owner }}"; repo="${{ github.event.repository.name }}"
+          {
+            echo "<!-- rosetta:start -->"
+            echo "---"
+            echo "### Rosetta: the change, drawn"
+            while IFS='|' read -r name title options; do
+              png="https://raw.githubusercontent.com/${{ github.repository }}/rosetta-diagrams/$dir/$name/diagram.png"
+              viewer="https://${owner,,}.github.io/$repo/$dir/$name/diagram.html"
+              echo
+              echo "#### $title"
+              echo
+              echo "[![$title]($png)]($viewer)"
+              echo
+              echo "**[Open the interactive diagram]($viewer)**"
+            done < drawings.txt
+            echo
+            echo "Drawn at ${SHA::7} · [run]($RUN)"
+            echo
+            echo "<sub>Kept up to date by the workflow rosetta: what is written between these marks is replaced on every push, the rest of the description is left as it is.</sub>"
+            echo "<!-- rosetta:end -->"
+          } > block.md
+          # Read the description just before writing it, so that an edit of the author is lost only if it lands in between.
+          gh api "repos/${{ github.repository }}/pulls/$PR" --jq '.body // ""' > old.md
+          python3 - <<'EOF'
+          import re
+          old = open("old.md", encoding="utf-8").read().rstrip("\n")
+          block = open("block.md", encoding="utf-8").read().rstrip("\n")
+          pattern = re.compile(r"<!-- rosetta:start -->.*?<!-- rosetta:end -->", re.S)
+          new = pattern.sub(lambda _: block, old, count=1) if pattern.search(old) else (old + "\n\n" + block if old else block)
+          open("new.md", "w", encoding="utf-8").write(new + "\n")
+          EOF
+          gh api -X PATCH "repos/${{ github.repository }}/pulls/$PR" -F body=@new.md --jq .html_url
+
+          # The proof of concept first commented on the pull request: drop that comment, now that the description holds it.
+          for id in $(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+              --jq '.[] | select(.body | startswith("<!-- rosetta-diagram -->")) | .id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/issues/comments/$id"
+          done
