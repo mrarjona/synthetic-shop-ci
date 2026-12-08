@@ -1,0 +1,32 @@
+version: 1
+# A second drawing of each pull request, given with --profile: the map of the HTTP API. Each service,
+# application or tool that serves or calls HTTP, each route it serves as a box of its own, and the HTTP calls
+# between them, in the notation of a map of an API.
+diagram:
+  id: http-api
+  words:
+    name: HTTP API map
+    title: The HTTP API the change touches
+    about: The components that serve or call HTTP, each route they serve, and the HTTP calls between them.
+    line: link
+    lines: links
+  nodes:
+    - { entity: component, where: { kind: [functional] }, with: [serves, calls], as: "{stereotype}", items: [] }
+    - { entity: route, as: route, noun: route, nouns: routes }
+  edges:
+    - { relation: serves, as: serves, verb: serves }
+    - { relation: calls, as: calls, verb: calls, stereotype: «HTTP» }
+  parts: false
+  group: none
+  notation:
+    id: api-map
+    layout: { algorithm: layers, direction: right, spacing: normal, routing: orthogonal }
+    nodes:
+      service: { shape: box }
+      application: { shape: box }
+      tool: { shape: box }
+      route: { shape: rounded }
+    edges:
+      serves: { arrow: none, tail: filled-diamond }
+      calls: { arrow: filled }
+scope: changed+connected

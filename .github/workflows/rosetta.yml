@@ -57,8 +57,8 @@ jobs:
       - name: Draw the pull request
         run: |
           cat > drawings.txt <<'EOF'
-          components|Components, in the notation of the shop|
-          services|Services in lanes, and their HTTP calls|--profile ../../repo/.rosetta/services.yaml
+          components|Component diagram|
+          http-api|HTTP API map|--profile ../../repo/.rosetta/http-api.yaml
           EOF
           while IFS='|' read -r name title options; do
             mkdir -p "work/$name" && (cd "work/$name" &&
