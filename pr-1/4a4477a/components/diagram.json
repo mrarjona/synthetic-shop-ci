@@ -1,0 +1,762 @@
+{
+  "version": 1,
+  "diagram": "shop-components",
+  "scope": "changed+connected",
+  "direction": "TB",
+  "width": 1203.1,
+  "height": 1132,
+  "text": {
+    "title": "Component diagram of the shop of mrarjona/synthetic-shop-ci#1",
+    "description": "1 application component drawn: 1 modified.\n4 library components drawn: 1 added, 3 modified.\n1 service component drawn: 1 modified.\n1 tool component drawn: 1 modified.\nAdded: notifications («library»).\nModified: shopcore («library»), ui-kit («library»), orders («subsystem»), payments («service»), scripts («tool»), web («application»).\nConnectors added: scripts calls GET /backoffice/orders of orders; web calls POST /orders/{id}/refunds of orders; notifications uses shopcore.events, shopcore.logging of shopcore; orders uses notifications.client of notifications; orders uses shopcore.clock, shopcore.tax, shopcore.validation of shopcore; scripts uses shopcore.money of shopcore.\nConnectors removed: orders uses shopcore.legacy_tax of shopcore; scripts uses orders.repository.memory, orders.repository.sql, orders.domain.address, orders.domain.customer, orders.domain.line_item, orders.domain.order of orders.\nConnectors modified: orders uses shopcore.ids, shopcore.money of shopcore; web uses @shop/ui-kit of ui-kit.\nExternal entities, switched to changed, not drawn: react (unchanged).\nOutside the functional structure, switched off, not drawn: (root) (modified), workflows (modified), docs (modified), infra (modified)."
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "component:libs/shopcore",
+      "kind": "library",
+      "shape": "hexagon",
+      "label": "shopcore",
+      "stereotype": "library",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 13,
+        "colour": "#cde0f4",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 13,
+        "colour": "#e89f56",
+        "origin": "layer:history"
+      },
+      "badges": [
+        {
+          "metric": "reviewers.required",
+          "aggregate": "max",
+          "value": 1,
+          "text": "Required reviewers: 1",
+          "origin": "layer:reviewers"
+        }
+      ],
+      "x": 220.1,
+      "y": 1006,
+      "width": 226,
+      "height": 76
+    },
+    {
+      "id": "component:libs/ui-kit",
+      "kind": "library",
+      "shape": "hexagon",
+      "label": "ui-kit",
+      "stereotype": "library",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 6,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 13,
+        "colour": "#e89f56",
+        "origin": "layer:history"
+      },
+      "badges": [
+        {
+          "metric": "reviewers.required",
+          "aggregate": "max",
+          "value": 1,
+          "text": "Required reviewers: 1",
+          "origin": "layer:reviewers"
+        }
+      ],
+      "x": 662,
+      "y": 428,
+      "width": 226,
+      "height": 76
+    },
+    {
+      "id": "component:services/notifications",
+      "kind": "library",
+      "shape": "hexagon",
+      "label": "notifications",
+      "stereotype": "library",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 61,
+        "colour": "#92bde5",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 0,
+        "colour": "#f6b26b",
+        "origin": "layer:history"
+      },
+      "x": 503.9,
+      "y": 774,
+      "width": 200,
+      "height": 50
+    },
+    {
+      "id": "component:services/orders",
+      "kind": "library",
+      "shape": "card",
+      "label": "orders",
+      "stereotype": "subsystem",
+      "change": "modified",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "orders.domain.status",
+          "kind": "code",
+          "change": "modified"
+        },
+        {
+          "name": "orders.services.refunds",
+          "kind": "code",
+          "change": "added"
+        },
+        {
+          "name": "orders.events.publisher",
+          "kind": "code",
+          "change": "modified"
+        },
+        {
+          "name": "orders.config",
+          "kind": "code",
+          "change": "added"
+        }
+      ],
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 149,
+        "colour": "#6fa8dc",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 63,
+        "colour": "#b35806",
+        "origin": "layer:history"
+      },
+      "badges": [
+        {
+          "metric": "reviewers.required",
+          "aggregate": "max",
+          "value": 2,
+          "text": "Required reviewers: 2",
+          "origin": "layer:reviewers"
+        }
+      ],
+      "x": 245.4,
+      "y": 428,
+      "width": 263,
+      "height": 164
+    },
+    {
+      "id": "component:services/payments",
+      "kind": "service",
+      "shape": "rounded",
+      "label": "payments",
+      "stereotype": "service",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 71,
+        "colour": "#8cb9e3",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 15,
+        "colour": "#e69d53",
+        "origin": "layer:history"
+      },
+      "badges": [
+        {
+          "metric": "reviewers.required",
+          "aggregate": "max",
+          "value": 2,
+          "text": "Required reviewers: 2",
+          "origin": "layer:reviewers"
+        }
+      ],
+      "x": 948,
+      "y": 352,
+      "width": 150,
+      "height": 76
+    },
+    {
+      "id": "component:tools/scripts",
+      "kind": "tool",
+      "shape": "diamond",
+      "label": "scripts",
+      "stereotype": "tool",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 31,
+        "colour": "#accdec",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 3,
+        "colour": "#f3ae66",
+        "origin": "layer:history"
+      },
+      "x": 50,
+      "y": 70,
+      "width": 300,
+      "height": 100
+    },
+    {
+      "id": "component:web",
+      "kind": "application",
+      "shape": "oval",
+      "label": "web",
+      "stereotype": "application",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 30,
+        "colour": "#adceec",
+        "origin": "layer:churn"
+      },
+      "border": {
+        "metric": "history.commits",
+        "aggregate": "sum",
+        "value": 29,
+        "colour": "#d7893d",
+        "origin": "layer:history"
+      },
+      "x": 524.7,
+      "y": 99,
+      "width": 234,
+      "height": 71
+    }
+  ],
+  "edges": [
+    {
+      "id": "calls:component:tools/scripts->component:services/orders",
+      "kind": "calls",
+      "source": "component:tools/scripts",
+      "target": "component:services/orders",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /backoffice/orders +1",
+      "change": "added",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/backoffice/orders",
+          "change": "added"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/checkout",
+          "change": "unchanged"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 2,
+        "width": 3,
+        "text": "Dependencies added: 2",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 381.9,
+        "y": 290
+      },
+      "points": [
+        {
+          "x": 275,
+          "y": 145
+        },
+        {
+          "x": 275,
+          "y": 268
+        },
+        {
+          "x": 376.9,
+          "y": 268
+        },
+        {
+          "x": 376.9,
+          "y": 428
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/orders",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/orders",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /customers/{id} +2",
+      "change": "modified",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/customers/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "GET",
+          "path": "/orders/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/orders/{id}/refunds",
+          "change": "added"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 1,
+        "width": 2,
+        "text": "Dependencies added: 1",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 588.2,
+        "y": 290
+      },
+      "points": [
+        {
+          "x": 583.2,
+          "y": 165.2
+        },
+        {
+          "x": 583.2,
+          "y": 330
+        },
+        {
+          "x": 442.6,
+          "y": 330
+        },
+        {
+          "x": 442.6,
+          "y": 428
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/payments",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/payments",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» ANY /charges",
+      "change": "unchanged",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "ANY",
+          "path": "/charges",
+          "change": "unchanged"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 0,
+        "width": 1,
+        "text": "Dependencies added: 0",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 1028,
+        "y": 214
+      },
+      "points": [
+        {
+          "x": 700.2,
+          "y": 165.2
+        },
+        {
+          "x": 700.2,
+          "y": 192
+        },
+        {
+          "x": 1023,
+          "y": 192
+        },
+        {
+          "x": 1023,
+          "y": 352
+        }
+      ]
+    },
+    {
+      "id": "requires:component:services/notifications->component:libs/shopcore",
+      "kind": "requires",
+      "source": "component:services/notifications",
+      "target": "component:libs/shopcore",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "shopcore.events +1",
+      "change": "added",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "shopcore.events",
+          "change": "added"
+        },
+        {
+          "name": "shopcore.logging",
+          "change": "added"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 3,
+        "width": 4,
+        "text": "Dependencies added: 3",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 608.9,
+        "y": 944
+      },
+      "points": [
+        {
+          "x": 603.9,
+          "y": 824
+        },
+        {
+          "x": 603.9,
+          "y": 984
+        },
+        {
+          "x": 389.6,
+          "y": 984
+        },
+        {
+          "x": 389.6,
+          "y": 1006
+        }
+      ]
+    },
+    {
+      "id": "requires:component:services/orders->component:libs/shopcore",
+      "kind": "requires",
+      "source": "component:services/orders",
+      "target": "component:libs/shopcore",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "shopcore.clock +8",
+      "change": "modified",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "shopcore.clock",
+          "change": "added"
+        },
+        {
+          "name": "shopcore.ids",
+          "change": "modified"
+        },
+        {
+          "name": "shopcore.legacy_tax",
+          "change": "removed"
+        },
+        {
+          "name": "shopcore.money",
+          "change": "modified"
+        },
+        {
+          "name": "shopcore.tax",
+          "change": "added"
+        },
+        {
+          "name": "shopcore.validation",
+          "change": "added"
+        },
+        {
+          "name": "shopcore.events",
+          "change": "unchanged"
+        },
+        {
+          "name": "shopcore.logging",
+          "change": "unchanged"
+        },
+        {
+          "name": "shopcore.errors",
+          "change": "unchanged"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 7,
+        "width": 8,
+        "text": "Dependencies added: 7",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 338.1,
+        "y": 712
+      },
+      "points": [
+        {
+          "x": 333.1,
+          "y": 592
+        },
+        {
+          "x": 333.1,
+          "y": 1006
+        }
+      ]
+    },
+    {
+      "id": "requires:component:services/orders->component:services/notifications",
+      "kind": "requires",
+      "source": "component:services/orders",
+      "target": "component:services/notifications",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "notifications.client",
+      "change": "added",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "notifications.client",
+          "change": "added"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 1,
+        "width": 2,
+        "text": "Dependencies added: 1",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 608.9,
+        "y": 636
+      },
+      "points": [
+        {
+          "x": 420.7,
+          "y": 592
+        },
+        {
+          "x": 420.7,
+          "y": 614
+        },
+        {
+          "x": 603.9,
+          "y": 614
+        },
+        {
+          "x": 603.9,
+          "y": 774
+        }
+      ]
+    },
+    {
+      "id": "requires:component:tools/scripts->component:libs/shopcore",
+      "kind": "requires",
+      "source": "component:tools/scripts",
+      "target": "component:libs/shopcore",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "shopcore.money",
+      "change": "added",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "shopcore.money",
+          "change": "added"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 1,
+        "width": 2,
+        "text": "Dependencies added: 1",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 130,
+        "y": 428
+      },
+      "points": [
+        {
+          "x": 125,
+          "y": 145
+        },
+        {
+          "x": 125,
+          "y": 614
+        },
+        {
+          "x": 276.6,
+          "y": 614
+        },
+        {
+          "x": 276.6,
+          "y": 1006
+        }
+      ]
+    },
+    {
+      "id": "requires:component:tools/scripts->component:services/orders",
+      "kind": "requires",
+      "source": "component:tools/scripts",
+      "target": "component:services/orders",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "orders.repository.memory +5",
+      "change": "removed",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "orders.repository.memory",
+          "change": "removed"
+        },
+        {
+          "name": "orders.repository.sql",
+          "change": "removed"
+        },
+        {
+          "name": "orders.domain.address",
+          "change": "removed"
+        },
+        {
+          "name": "orders.domain.customer",
+          "change": "removed"
+        },
+        {
+          "name": "orders.domain.line_item",
+          "change": "removed"
+        },
+        {
+          "name": "orders.domain.order",
+          "change": "removed"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 0,
+        "width": 1,
+        "text": "Dependencies added: 0",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 205,
+        "y": 290
+      },
+      "points": [
+        {
+          "x": 200,
+          "y": 170
+        },
+        {
+          "x": 200,
+          "y": 406
+        },
+        {
+          "x": 311.1,
+          "y": 406
+        },
+        {
+          "x": 311.1,
+          "y": 428
+        }
+      ]
+    },
+    {
+      "id": "requires:component:web->component:libs/ui-kit",
+      "kind": "requires",
+      "source": "component:web",
+      "target": "component:libs/ui-kit",
+      "line": "single",
+      "arrow": "closed",
+      "tail": "circle",
+      "label": "@shop/ui-kit",
+      "change": "modified",
+      "origin": "deterministic",
+      "interfaces": [
+        {
+          "name": "@shop/ui-kit",
+          "change": "modified"
+        }
+      ],
+      "thickness": {
+        "metric": "connectors.dependenciesAdded",
+        "aggregate": "sum",
+        "value": 1,
+        "width": 2,
+        "text": "Dependencies added: 1",
+        "origin": "layer:connectors"
+      },
+      "labelAt": {
+        "x": 780,
+        "y": 290
+      },
+      "points": [
+        {
+          "x": 641.7,
+          "y": 170
+        },
+        {
+          "x": 641.7,
+          "y": 268
+        },
+        {
+          "x": 775,
+          "y": 268
+        },
+        {
+          "x": 775,
+          "y": 428
+        }
+      ]
+    }
+  ]
+}

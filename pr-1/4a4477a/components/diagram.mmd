@@ -1,0 +1,52 @@
+flowchart TB
+  accTitle: Component diagram of the shop of mrarjona/synthetic-shop-ci#35;1
+  accDescr {
+    1 application component drawn: 1 modified.
+    4 library components drawn: 1 added, 3 modified.
+    1 service component drawn: 1 modified.
+    1 tool component drawn: 1 modified.
+    Added: notifications («library»).
+    Modified: shopcore («library»), ui-kit («library»), orders («subsystem»), payments («service»), scripts («tool»), web («application»).
+    Connectors added: scripts calls GET /backoffice/orders of orders; web calls POST /orders/#123;id#125;/refunds of orders; notifications uses shopcore.events, shopcore.logging of shopcore; orders uses notifications.client of notifications; orders uses shopcore.clock, shopcore.tax, shopcore.validation of shopcore; scripts uses shopcore.money of shopcore.
+    Connectors removed: orders uses shopcore.legacy_tax of shopcore; scripts uses orders.repository.memory, orders.repository.sql, orders.domain.address, orders.domain.customer, orders.domain.line_item, orders.domain.order of orders.
+    Connectors modified: orders uses shopcore.ids, shopcore.money of shopcore; web uses @shop/ui-kit of ui-kit.
+    External entities, switched to changed, not drawn: react (unchanged).
+    Outside the functional structure, switched off, not drawn: (root) (modified), workflows (modified), docs (modified), infra (modified).
+  }
+  classDef added fill:#ffffff,color:#1f2328,stroke:#1a7f37,stroke-width:2.5px
+  classDef removed fill:#ffffff,color:#1f2328,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  classDef modified fill:#ffffff,color:#1f2328,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  classDef unchanged fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1px
+  classDef unknown fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1.5px,stroke-dasharray:8 3 1.5 3
+  n1{{"«library»<br/>shopcore<br/>modified<br/>Required reviewers: 1"}}:::modified
+  n2{{"«library»<br/>ui-kit<br/>modified<br/>Required reviewers: 1"}}:::modified
+  n3{{"«library»<br/>notifications<br/>added"}}:::added
+  n4["«subsystem»<br/>orders<br/>modified<br/>Required reviewers: 2<br/>○ orders.domain.status modified<br/>○ orders.services.refunds added<br/>○ orders.events.publisher modified<br/>○ orders.config added"]:::modified
+  n5("«service»<br/>payments<br/>modified<br/>Required reviewers: 2"):::modified
+  n6{"«tool»<br/>scripts<br/>modified"}:::modified
+  n7(["«application»<br/>web<br/>modified"]):::modified
+  style n1 fill:#cde0f4,color:#1f2328,stroke:#e89f56,stroke-width:2.5px
+  style n2 fill:#e8f1fb,color:#1f2328,stroke:#e89f56,stroke-width:2.5px
+  style n3 fill:#92bde5,color:#1f2328,stroke:#f6b26b,stroke-width:2.5px
+  style n4 fill:#6fa8dc,color:#1f2328,stroke:#b35806,stroke-width:2.5px
+  style n5 fill:#8cb9e3,color:#1f2328,stroke:#e69d53,stroke-width:2.5px
+  style n6 fill:#accdec,color:#1f2328,stroke:#f3ae66,stroke-width:2.5px
+  style n7 fill:#adceec,color:#1f2328,stroke:#d7893d,stroke-width:2.5px
+  n6 -->|"«HTTP» GET /backoffice/orders +1 · Dependencies added: 2"| n4
+  n7 -->|"«HTTP» GET /customers/#123;id#125; +2 · Dependencies added: 1"| n4
+  n7 -->|"«HTTP» ANY /charges · Dependencies added: 0"| n5
+  n3 -->|"shopcore.events +1 · Dependencies added: 3"| n1
+  n4 -->|"shopcore.clock +8 · Dependencies added: 7"| n1
+  n4 -->|"notifications.client · Dependencies added: 1"| n3
+  n6 -->|"shopcore.money · Dependencies added: 1"| n1
+  n6 -->|"orders.repository.memory +5 · Dependencies added: 0"| n4
+  n7 -->|"@shop/ui-kit · Dependencies added: 1"| n2
+  linkStyle 0 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 1 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 2 fill:none,stroke:#6e7781,stroke-width:1px
+  linkStyle 3 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 4 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 5 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 6 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 7 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 8 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3

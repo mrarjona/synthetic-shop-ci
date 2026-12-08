@@ -1,0 +1,27 @@
+flowchart TB
+  accTitle: Services in lanes, and their HTTP calls of mrarjona/synthetic-shop-ci#35;1
+  accDescr {
+    4 components drawn: 4 modified.
+    Modified: api («service»), payments («service»), scripts («tool»), web («application»).
+    Lines added: scripts calls GET /backoffice/orders of api; web calls POST /orders/#123;id#125;/refunds of api.
+    External entities, switched to changed, not drawn: react (unchanged).
+  }
+  classDef added fill:#ffffff,color:#1f2328,stroke:#1a7f37,stroke-width:2.5px
+  classDef removed fill:#ffffff,color:#1f2328,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  classDef modified fill:#ffffff,color:#1f2328,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  classDef unchanged fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1px
+  classDef unknown fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1.5px,stroke-dasharray:8 3 1.5 3
+  n1{{"«service»<br/>api<br/>modified"}}:::modified
+  n2{{"«service»<br/>payments<br/>modified"}}:::modified
+  n3{{"«tool»<br/>scripts<br/>modified"}}:::modified
+  n4{{"«application»<br/>web<br/>modified"}}:::modified
+  style n1 fill:#e8f1fb,color:#1f2328
+  style n2 fill:#6fa8dc,color:#1f2328
+  style n3 fill:#d7e7f7,color:#1f2328
+  style n4 fill:#dbe9f8,color:#1f2328
+  n3 -->|"«HTTP» GET /backoffice/orders +1"| n1
+  n4 -->|"«HTTP» GET /customers/#123;id#125; +2"| n1
+  n4 -->|"«HTTP» ANY /charges"| n2
+  linkStyle 0 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 1 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 2 fill:none,stroke:#6e7781,stroke-width:1px

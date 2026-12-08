@@ -1,0 +1,292 @@
+{
+  "version": 1,
+  "diagram": "services-in-lanes",
+  "scope": "changed+connected",
+  "direction": "TB",
+  "width": 1014.9,
+  "height": 724,
+  "text": {
+    "title": "Services in lanes, and their HTTP calls of mrarjona/synthetic-shop-ci#1",
+    "description": "4 components drawn: 4 modified.\nModified: api («service»), payments («service»), scripts («tool»), web («application»).\nLines added: scripts calls GET /backoffice/orders of api; web calls POST /orders/{id}/refunds of api.\nExternal entities, switched to changed, not drawn: react (unchanged)."
+  },
+  "groups": [],
+  "lanes": [
+    {
+      "id": "lane:services",
+      "label": "services",
+      "x": 50,
+      "y": 70,
+      "width": 914.9,
+      "height": 302
+    },
+    {
+      "id": "lane:tools",
+      "label": "tools",
+      "x": 50,
+      "y": 372,
+      "width": 914.9,
+      "height": 170
+    },
+    {
+      "id": "lane:",
+      "x": 50,
+      "y": 542,
+      "width": 914.9,
+      "height": 132
+    }
+  ],
+  "nodes": [
+    {
+      "id": "component:services/orders//src/orders/api",
+      "kind": "component",
+      "shape": "hexagon",
+      "label": "api",
+      "stereotype": "service",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 27,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 138.5,
+      "y": 92,
+      "width": 200,
+      "height": 50
+    },
+    {
+      "id": "component:services/payments",
+      "kind": "component",
+      "shape": "hexagon",
+      "label": "payments",
+      "stereotype": "service",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 71,
+        "colour": "#6fa8dc",
+        "origin": "layer:churn"
+      },
+      "x": 612.8,
+      "y": 262,
+      "width": 200,
+      "height": 50
+    },
+    {
+      "id": "component:tools/scripts",
+      "kind": "component",
+      "shape": "hexagon",
+      "label": "scripts",
+      "stereotype": "tool",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 31,
+        "colour": "#d7e7f7",
+        "origin": "layer:churn"
+      },
+      "x": 138.5,
+      "y": 432,
+      "width": 200,
+      "height": 50
+    },
+    {
+      "id": "component:web",
+      "kind": "component",
+      "shape": "hexagon",
+      "label": "web",
+      "stereotype": "application",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 30,
+        "colour": "#dbe9f8",
+        "origin": "layer:churn"
+      },
+      "x": 597.8,
+      "y": 602,
+      "width": 215,
+      "height": 50
+    }
+  ],
+  "edges": [
+    {
+      "id": "calls:component:tools/scripts->component:services/orders//src/orders/api",
+      "kind": "calls",
+      "source": "component:tools/scripts",
+      "target": "component:services/orders//src/orders/api",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /backoffice/orders +1",
+      "change": "added",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/backoffice/orders",
+          "change": "added"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/checkout",
+          "change": "unchanged"
+        }
+      ],
+      "labelAt": {
+        "x": 365.5,
+        "y": 278
+      },
+      "points": [
+        {
+          "x": 238.5,
+          "y": 482
+        },
+        {
+          "x": 238.5,
+          "y": 504
+        },
+        {
+          "x": 360.5,
+          "y": 504
+        },
+        {
+          "x": 360.5,
+          "y": 70
+        },
+        {
+          "x": 238.5,
+          "y": 70
+        },
+        {
+          "x": 238.5,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/orders//src/orders/api",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/orders//src/orders/api",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /customers/{id} +2",
+      "change": "modified",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/customers/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "GET",
+          "path": "/orders/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/orders/{id}/refunds",
+          "change": "added"
+        }
+      ],
+      "labelAt": {
+        "x": 120.5,
+        "y": 278
+      },
+      "points": [
+        {
+          "x": 705.3,
+          "y": 652
+        },
+        {
+          "x": 705.3,
+          "y": 674
+        },
+        {
+          "x": 115.5,
+          "y": 674
+        },
+        {
+          "x": 115.5,
+          "y": 164
+        },
+        {
+          "x": 360.5,
+          "y": 164
+        },
+        {
+          "x": 360.5,
+          "y": 70
+        },
+        {
+          "x": 238.5,
+          "y": 70
+        },
+        {
+          "x": 238.5,
+          "y": 92
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/payments",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/payments",
+      "line": "double",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» ANY /charges",
+      "change": "unchanged",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "ANY",
+          "path": "/charges",
+          "change": "unchanged"
+        }
+      ],
+      "labelAt": {
+        "x": 839.8,
+        "y": 448
+      },
+      "points": [
+        {
+          "x": 705.3,
+          "y": 652
+        },
+        {
+          "x": 705.3,
+          "y": 674
+        },
+        {
+          "x": 834.8,
+          "y": 674
+        },
+        {
+          "x": 834.8,
+          "y": 164
+        },
+        {
+          "x": 712.8,
+          "y": 164
+        },
+        {
+          "x": 712.8,
+          "y": 262
+        }
+      ]
+    }
+  ]
+}
