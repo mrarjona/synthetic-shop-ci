@@ -1,0 +1,49 @@
+flowchart TB
+  accTitle: Component diagram of mrarjona/synthetic-shop-ci#35;1
+  accDescr {
+    7 components drawn: 1 added, 6 modified.
+    Added: services/notifications («library»).
+    Modified: libs/shopcore («library»), libs/ui-kit («library»), services/orders («subsystem»), services/payments («service»), tools/scripts («tool»), web («application»).
+    Connectors added: services/notifications uses shopcore.events, shopcore.logging of libs/shopcore; services/orders uses shopcore.clock, shopcore.tax, shopcore.validation of libs/shopcore; services/orders uses notifications.client of services/notifications; tools/scripts uses shopcore.money of libs/shopcore; tools/scripts calls services/orders over HTTP (1 call); web calls services/orders over HTTP (1 call).
+    Connectors removed: services/orders uses shopcore.legacy_tax of libs/shopcore; tools/scripts uses orders.repository.memory, orders.repository.sql, orders.domain.address, orders.domain.customer, orders.domain.line_item, orders.domain.order of services/orders.
+    Connectors modified: services/orders uses shopcore.ids, shopcore.money of libs/shopcore; web uses @shop/ui-kit of libs/ui-kit.
+    Listed apart, not drawn: . (config, no-code), .github/workflows (ci, ci-files), docs (docs, docs-directory), infra (infra, infra-files).
+    1 unchanged external entity not drawn.
+  }
+  classDef added fill:#ffffff,color:#1f2328,stroke:#1a7f37,stroke-width:2.5px
+  classDef removed fill:#ffffff,color:#1f2328,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  classDef modified fill:#ffffff,color:#1f2328,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  classDef unchanged fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1px
+  classDef unknown fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1.5px,stroke-dasharray:8 3 1.5 3
+  n1["«library»<br/>shopcore<br/>modified"]:::modified
+  n2["«library»<br/>ui-kit<br/>modified"]:::modified
+  n3["«library»<br/>notifications<br/>added"]:::added
+  n4["«subsystem»<br/>orders<br/>modified<br/>○ orders.domain.status modified<br/>○ orders.services.refunds added<br/>○ orders.events.publisher modified<br/>○ orders.config added"]:::modified
+  n5["«service»<br/>payments<br/>modified"]:::modified
+  n6["«tool»<br/>scripts<br/>modified"]:::modified
+  n7["«application»<br/>web<br/>modified"]:::modified
+  style n1 fill:#cde0f4,color:#1f2328
+  style n2 fill:#e8f1fb,color:#1f2328
+  style n3 fill:#92bde5,color:#1f2328
+  style n4 fill:#6fa8dc,color:#1f2328
+  style n5 fill:#8cb9e3,color:#1f2328
+  style n6 fill:#accdec,color:#1f2328
+  style n7 fill:#adceec,color:#1f2328
+  n6 --o|"«HTTP» GET /backoffice/orders +1"| n4
+  n7 --o|"«HTTP» GET /customers/#123;id#125; +2"| n4
+  n7 --o|"«HTTP» ANY /charges"| n5
+  n3 --o|"shopcore.events +1"| n1
+  n4 --o|"shopcore.clock +8"| n1
+  n4 --o|"notifications.client"| n3
+  n6 --o|"shopcore.money"| n1
+  n6 --o|"orders.repository.memory +5"| n4
+  n7 --o|"@shop/ui-kit"| n2
+  linkStyle 0 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 1 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 2 fill:none,stroke:#6e7781,stroke-width:1px
+  linkStyle 3 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 4 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 5 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 6 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 7 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 8 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
