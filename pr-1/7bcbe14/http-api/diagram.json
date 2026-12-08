@@ -1,0 +1,750 @@
+{
+  "version": 1,
+  "diagram": "http-api",
+  "scope": "changed+connected",
+  "direction": "LR",
+  "width": 1118,
+  "height": 1030,
+  "text": {
+    "title": "HTTP API map of mrarjona/synthetic-shop-ci#1",
+    "description": "1 application component drawn: 1 modified.\n11 routes drawn: 7 added, 4 removed.\n2 service components drawn: 2 modified.\n1 tool component drawn: 1 modified.\nAdded: GET /backoffice/customers («route»), GET /backoffice/orders («route»), GET /backoffice/orders/by-status («route»), GET /backoffice/orders/cancelled («route»), POST /orders/{id}/refunds («route»), POST /refunds/{id}/approval («route»), ANY /refunds («route»).\nRemoved: GET /admin/customers («route»), GET /admin/orders («route»), GET /admin/orders/by-status («route»), GET /admin/orders/cancelled («route»).\nModified: api («service»), payments («service»), scripts («tool»), web («application»).\nLinks added: scripts calls GET /backoffice/orders of api; web calls POST /orders/{id}/refunds of api; api serves GET /backoffice/customers; api serves GET /backoffice/orders; api serves GET /backoffice/orders/by-status; api serves GET /backoffice/orders/cancelled; api serves POST /orders/{id}/refunds; api serves POST /refunds/{id}/approval; payments serves ANY /refunds.\nLinks removed: api serves GET /admin/customers; api serves GET /admin/orders; api serves GET /admin/orders/by-status; api serves GET /admin/orders/cancelled."
+  },
+  "groups": [],
+  "nodes": [
+    {
+      "id": "component:services/orders//src/orders/api",
+      "kind": "service",
+      "shape": "box",
+      "label": "api",
+      "stereotype": "service",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 27,
+        "colour": "#a6c9ea",
+        "origin": "layer:churn"
+      },
+      "x": 548,
+      "y": 90.5,
+      "width": 150,
+      "height": 50
+    },
+    {
+      "id": "component:services/payments",
+      "kind": "service",
+      "shape": "box",
+      "label": "payments",
+      "stereotype": "service",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 71,
+        "colour": "#6fa8dc",
+        "origin": "layer:churn"
+      },
+      "x": 501,
+      "y": 930,
+      "width": 150,
+      "height": 50
+    },
+    {
+      "id": "component:tools/scripts",
+      "kind": "tool",
+      "shape": "box",
+      "label": "scripts",
+      "stereotype": "tool",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 31,
+        "colour": "#9ec4e8",
+        "origin": "layer:churn"
+      },
+      "x": 50,
+      "y": 82.1,
+      "width": 150,
+      "height": 50
+    },
+    {
+      "id": "component:web",
+      "kind": "application",
+      "shape": "box",
+      "label": "web",
+      "stereotype": "application",
+      "change": "modified",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 30,
+        "colour": "#a0c6e9",
+        "origin": "layer:churn"
+      },
+      "x": 86,
+      "y": 168.1,
+      "width": 165,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /admin/customers",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /admin/customers",
+      "stereotype": "route",
+      "change": "removed",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 854,
+      "y": 70,
+      "width": 192,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /admin/orders",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /admin/orders",
+      "stereotype": "route",
+      "change": "removed",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 854,
+      "y": 156,
+      "width": 168,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /admin/orders/by-status",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /admin/orders/by-status",
+      "stereotype": "route",
+      "change": "removed",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 840,
+      "y": 242,
+      "width": 228,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /admin/orders/cancelled",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /admin/orders/cancelled",
+      "stereotype": "route",
+      "change": "removed",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 826,
+      "y": 328,
+      "width": 229,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /backoffice/customers",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /backoffice/customers",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 812,
+      "y": 414,
+      "width": 218,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /backoffice/orders",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /backoffice/orders",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 798,
+      "y": 500,
+      "width": 194,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /backoffice/orders/by-status",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /backoffice/orders/by-status",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 784,
+      "y": 586,
+      "width": 254,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:GET /backoffice/orders/cancelled",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "GET /backoffice/orders/cancelled",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 8,
+        "colour": "#e8f1fb",
+        "origin": "layer:churn"
+      },
+      "x": 770,
+      "y": 672,
+      "width": 254,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:POST /orders/{id}/refunds",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "POST /orders/{id}/refunds",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 15,
+        "colour": "#c7ddf2",
+        "origin": "layer:churn"
+      },
+      "x": 756,
+      "y": 758,
+      "width": 210,
+      "height": 50
+    },
+    {
+      "id": "route:services/orders//src/orders/api:POST /refunds/{id}/approval",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "POST /refunds/{id}/approval",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 15,
+        "colour": "#c7ddf2",
+        "origin": "layer:churn"
+      },
+      "x": 742,
+      "y": 844,
+      "width": 223,
+      "height": 50
+    },
+    {
+      "id": "route:services/payments:ANY /refunds",
+      "kind": "route",
+      "shape": "rounded",
+      "label": "ANY /refunds",
+      "stereotype": "route",
+      "change": "added",
+      "origin": "deterministic",
+      "fill": {
+        "metric": "churn.linesChanged",
+        "aggregate": "sum",
+        "value": 11,
+        "colour": "#d7e7f7",
+        "origin": "layer:churn"
+      },
+      "x": 731,
+      "y": 930,
+      "width": 150,
+      "height": 50
+    }
+  ],
+  "edges": [
+    {
+      "id": "calls:component:tools/scripts->component:services/orders//src/orders/api",
+      "kind": "calls",
+      "source": "component:tools/scripts",
+      "target": "component:services/orders//src/orders/api",
+      "line": "single",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /backoffice/orders +1",
+      "change": "added",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/backoffice/orders",
+          "change": "added"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/checkout",
+          "change": "unchanged"
+        }
+      ],
+      "labelAt": {
+        "x": 280,
+        "y": 84.1
+      },
+      "points": [
+        {
+          "x": 200,
+          "y": 107.1
+        },
+        {
+          "x": 548,
+          "y": 107.1
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/orders//src/orders/api",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/orders//src/orders/api",
+      "line": "single",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» GET /customers/{id} +2",
+      "change": "modified",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "GET",
+          "path": "/customers/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "GET",
+          "path": "/orders/{id}",
+          "change": "unchanged"
+        },
+        {
+          "httpMethod": "POST",
+          "path": "/orders/{id}/refunds",
+          "change": "added"
+        }
+      ],
+      "labelAt": {
+        "x": 331,
+        "y": 161.8
+      },
+      "points": [
+        {
+          "x": 251,
+          "y": 184.8
+        },
+        {
+          "x": 526,
+          "y": 184.8
+        },
+        {
+          "x": 526,
+          "y": 123.8
+        },
+        {
+          "x": 548,
+          "y": 123.8
+        }
+      ]
+    },
+    {
+      "id": "calls:component:web->component:services/payments",
+      "kind": "calls",
+      "source": "component:web",
+      "target": "component:services/payments",
+      "line": "single",
+      "arrow": "filled",
+      "tail": "none",
+      "label": "«HTTP» ANY /charges",
+      "change": "unchanged",
+      "origin": "deterministic",
+      "calls": [
+        {
+          "httpMethod": "ANY",
+          "path": "/charges",
+          "change": "unchanged"
+        }
+      ],
+      "labelAt": {
+        "x": 295,
+        "y": 932
+      },
+      "points": [
+        {
+          "x": 251,
+          "y": 201.5
+        },
+        {
+          "x": 273,
+          "y": 201.5
+        },
+        {
+          "x": 273,
+          "y": 955
+        },
+        {
+          "x": 501,
+          "y": 955
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /admin/customers",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /admin/customers",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "removed",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 95
+        },
+        {
+          "x": 854,
+          "y": 95
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /admin/orders",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /admin/orders",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "removed",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 99.5
+        },
+        {
+          "x": 832,
+          "y": 99.5
+        },
+        {
+          "x": 832,
+          "y": 181
+        },
+        {
+          "x": 854,
+          "y": 181
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /admin/orders/by-status",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /admin/orders/by-status",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "removed",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 104.1
+        },
+        {
+          "x": 818,
+          "y": 104.1
+        },
+        {
+          "x": 818,
+          "y": 267
+        },
+        {
+          "x": 840,
+          "y": 267
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /admin/orders/cancelled",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /admin/orders/cancelled",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "removed",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 108.6
+        },
+        {
+          "x": 804,
+          "y": 108.6
+        },
+        {
+          "x": 804,
+          "y": 353
+        },
+        {
+          "x": 826,
+          "y": 353
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /backoffice/customers",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /backoffice/customers",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 113.2
+        },
+        {
+          "x": 790,
+          "y": 113.2
+        },
+        {
+          "x": 790,
+          "y": 439
+        },
+        {
+          "x": 812,
+          "y": 439
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /backoffice/orders",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /backoffice/orders",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 117.7
+        },
+        {
+          "x": 776,
+          "y": 117.7
+        },
+        {
+          "x": 776,
+          "y": 525
+        },
+        {
+          "x": 798,
+          "y": 525
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /backoffice/orders/by-status",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /backoffice/orders/by-status",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 122.3
+        },
+        {
+          "x": 762,
+          "y": 122.3
+        },
+        {
+          "x": 762,
+          "y": 611
+        },
+        {
+          "x": 784,
+          "y": 611
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:GET /backoffice/orders/cancelled",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:GET /backoffice/orders/cancelled",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 126.8
+        },
+        {
+          "x": 748,
+          "y": 126.8
+        },
+        {
+          "x": 748,
+          "y": 697
+        },
+        {
+          "x": 770,
+          "y": 697
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:POST /orders/{id}/refunds",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:POST /orders/{id}/refunds",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 131.4
+        },
+        {
+          "x": 734,
+          "y": 131.4
+        },
+        {
+          "x": 734,
+          "y": 783
+        },
+        {
+          "x": 756,
+          "y": 783
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/orders//src/orders/api->route:services/orders//src/orders/api:POST /refunds/{id}/approval",
+      "kind": "serves",
+      "source": "component:services/orders//src/orders/api",
+      "target": "route:services/orders//src/orders/api:POST /refunds/{id}/approval",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 698,
+          "y": 135.9
+        },
+        {
+          "x": 720,
+          "y": 135.9
+        },
+        {
+          "x": 720,
+          "y": 869
+        },
+        {
+          "x": 742,
+          "y": 869
+        }
+      ]
+    },
+    {
+      "id": "serves:component:services/payments->route:services/payments:ANY /refunds",
+      "kind": "serves",
+      "source": "component:services/payments",
+      "target": "route:services/payments:ANY /refunds",
+      "line": "single",
+      "arrow": "none",
+      "tail": "filled-diamond",
+      "change": "added",
+      "origin": "deterministic",
+      "points": [
+        {
+          "x": 651,
+          "y": 955
+        },
+        {
+          "x": 731,
+          "y": 955
+        }
+      ]
+    }
+  ]
+}

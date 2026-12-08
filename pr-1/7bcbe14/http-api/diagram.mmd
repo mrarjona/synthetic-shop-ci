@@ -1,0 +1,76 @@
+flowchart LR
+  accTitle: HTTP API map of mrarjona/synthetic-shop-ci#35;1
+  accDescr {
+    1 application component drawn: 1 modified.
+    11 routes drawn: 7 added, 4 removed.
+    2 service components drawn: 2 modified.
+    1 tool component drawn: 1 modified.
+    Added: GET /backoffice/customers («route»), GET /backoffice/orders («route»), GET /backoffice/orders/by-status («route»), GET /backoffice/orders/cancelled («route»), POST /orders/#123;id#125;/refunds («route»), POST /refunds/#123;id#125;/approval («route»), ANY /refunds («route»).
+    Removed: GET /admin/customers («route»), GET /admin/orders («route»), GET /admin/orders/by-status («route»), GET /admin/orders/cancelled («route»).
+    Modified: api («service»), payments («service»), scripts («tool»), web («application»).
+    Links added: scripts calls GET /backoffice/orders of api; web calls POST /orders/#123;id#125;/refunds of api; api serves GET /backoffice/customers; api serves GET /backoffice/orders; api serves GET /backoffice/orders/by-status; api serves GET /backoffice/orders/cancelled; api serves POST /orders/#123;id#125;/refunds; api serves POST /refunds/#123;id#125;/approval; payments serves ANY /refunds.
+    Links removed: api serves GET /admin/customers; api serves GET /admin/orders; api serves GET /admin/orders/by-status; api serves GET /admin/orders/cancelled.
+  }
+  classDef added fill:#ffffff,color:#1f2328,stroke:#1a7f37,stroke-width:2.5px
+  classDef removed fill:#ffffff,color:#1f2328,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  classDef modified fill:#ffffff,color:#1f2328,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  classDef unchanged fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1px
+  classDef unknown fill:#ffffff,color:#1f2328,stroke:#6e7781,stroke-width:1.5px,stroke-dasharray:8 3 1.5 3
+  n1["«service»<br/>api<br/>modified"]:::modified
+  n2["«service»<br/>payments<br/>modified"]:::modified
+  n3["«tool»<br/>scripts<br/>modified"]:::modified
+  n4["«application»<br/>web<br/>modified"]:::modified
+  n5("«route»<br/>GET /admin/customers<br/>removed"):::removed
+  n6("«route»<br/>GET /admin/orders<br/>removed"):::removed
+  n7("«route»<br/>GET /admin/orders/by-status<br/>removed"):::removed
+  n8("«route»<br/>GET /admin/orders/cancelled<br/>removed"):::removed
+  n9("«route»<br/>GET /backoffice/customers<br/>added"):::added
+  n10("«route»<br/>GET /backoffice/orders<br/>added"):::added
+  n11("«route»<br/>GET /backoffice/orders/by-status<br/>added"):::added
+  n12("«route»<br/>GET /backoffice/orders/cancelled<br/>added"):::added
+  n13("«route»<br/>POST /orders/#123;id#125;/refunds<br/>added"):::added
+  n14("«route»<br/>POST /refunds/#123;id#125;/approval<br/>added"):::added
+  n15("«route»<br/>ANY /refunds<br/>added"):::added
+  style n1 fill:#a6c9ea,color:#1f2328
+  style n2 fill:#6fa8dc,color:#1f2328
+  style n3 fill:#9ec4e8,color:#1f2328
+  style n4 fill:#a0c6e9,color:#1f2328
+  style n5 fill:#e8f1fb,color:#1f2328
+  style n6 fill:#e8f1fb,color:#1f2328
+  style n7 fill:#e8f1fb,color:#1f2328
+  style n8 fill:#e8f1fb,color:#1f2328
+  style n9 fill:#e8f1fb,color:#1f2328
+  style n10 fill:#e8f1fb,color:#1f2328
+  style n11 fill:#e8f1fb,color:#1f2328
+  style n12 fill:#e8f1fb,color:#1f2328
+  style n13 fill:#c7ddf2,color:#1f2328
+  style n14 fill:#c7ddf2,color:#1f2328
+  style n15 fill:#d7e7f7,color:#1f2328
+  n3 -->|"«HTTP» GET /backoffice/orders +1"| n1
+  n4 -->|"«HTTP» GET /customers/#123;id#125; +2"| n1
+  n4 -->|"«HTTP» ANY /charges"| n2
+  n1 --- n5
+  n1 --- n6
+  n1 --- n7
+  n1 --- n8
+  n1 --- n9
+  n1 --- n10
+  n1 --- n11
+  n1 --- n12
+  n1 --- n13
+  n1 --- n14
+  n2 --- n15
+  linkStyle 0 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 1 fill:none,stroke:#9a6700,stroke-width:1.5px,stroke-dasharray:1.5 3
+  linkStyle 2 fill:none,stroke:#6e7781,stroke-width:1px
+  linkStyle 3 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 4 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 5 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 6 fill:none,stroke:#cf222e,stroke-width:1.5px,stroke-dasharray:6 4
+  linkStyle 7 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 8 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 9 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 10 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 11 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 12 fill:none,stroke:#1a7f37,stroke-width:2.5px
+  linkStyle 13 fill:none,stroke:#1a7f37,stroke-width:2.5px
