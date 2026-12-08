@@ -1,5 +1,5 @@
 # Proof of concept: draw every pull request with Rosetta, from its sources, and show the diagram on it.
-# The PNG is embedded in a comment kept up to date, and the interactive viewer is served by GitHub Pages
+# The PNG is embedded in the description, kept up to date, and the interactive viewer is served by GitHub Pages
 # from the branch rosetta-diagrams. Needs the secret ROSETTA_TOKEN, a token that may read mrarjona/rosetta.
 name: rosetta
 
@@ -68,26 +68,38 @@ jobs:
           echo "png=https://raw.githubusercontent.com/${{ github.repository }}/rosetta-diagrams/$dir/diagram.png" >> "$GITHUB_OUTPUT"
           echo "viewer=https://${owner,,}.github.io/$repo/$dir/diagram.html" >> "$GITHUB_OUTPUT"
 
-      - name: Comment on the pull request
+      - name: Put the diagram in the description of the pull request
         env:
           PNG: ${{ steps.publish.outputs.png }}
           VIEWER: ${{ steps.publish.outputs.viewer }}
+          RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          marker='<!-- rosetta-diagram -->'
           {
-            echo "$marker"
+            echo "<!-- rosetta:start -->"
+            echo "---"
             echo "### Rosetta: the change, drawn"
             echo
             echo "[![The diagram of this pull request]($PNG)]($VIEWER)"
             echo
-            echo "**[Open the interactive diagram]($VIEWER)** · drawn at ${SHA::7} · [run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo "**[Open the interactive diagram]($VIEWER)** · drawn at ${SHA::7} · [run]($RUN)"
             echo
-            echo "<sub>The viewer may take a minute to appear while GitHub Pages deploys.</sub>"
-          } > body.md
-          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
-            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
-          if [ -n "$id" ]; then
-            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@body.md >/dev/null
-          else
-            gh pr comment "$PR" --repo "${{ github.repository }}" --body-file body.md
-          fi
+            echo "<sub>Kept up to date by the workflow rosetta: what is written between these marks is replaced on every push, the rest of the description is left as it is.</sub>"
+            echo "<!-- rosetta:end -->"
+          } > block.md
+          # Read the description just before writing it, so that an edit of the author is lost only if it lands in between.
+          gh api "repos/${{ github.repository }}/pulls/$PR" --jq '.body // ""' > old.md
+          python3 - <<'EOF'
+          import re
+          old = open("old.md", encoding="utf-8").read().rstrip("\n")
+          block = open("block.md", encoding="utf-8").read().rstrip("\n")
+          pattern = re.compile(r"<!-- rosetta:start -->.*?<!-- rosetta:end -->", re.S)
+          new = pattern.sub(lambda _: block, old, count=1) if pattern.search(old) else (old + "\n\n" + block if old else block)
+          open("new.md", "w", encoding="utf-8").write(new + "\n")
+          EOF
+          gh api -X PATCH "repos/${{ github.repository }}/pulls/$PR" -F body=@new.md --jq .html_url
+
+          # The proof of concept first commented on the pull request: drop that comment, now that the description holds it.
+          for id in $(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+              --jq '.[] | select(.body | startswith("<!-- rosetta-diagram -->")) | .id'); do
+            gh api -X DELETE "repos/${{ github.repository }}/issues/comments/$id"
+          done
