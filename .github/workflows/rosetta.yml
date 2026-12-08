@@ -1,0 +1,93 @@
+# Proof of concept: draw every pull request with Rosetta, from its sources, and show the diagram on it.
+# The PNG is embedded in a comment kept up to date, and the interactive viewer is served by GitHub Pages
+# from the branch rosetta-diagrams. Needs the secret ROSETTA_TOKEN, a token that may read mrarjona/rosetta.
+name: rosetta
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: write        # push the drawing to the branch rosetta-diagrams
+  pull-requests: write   # comment on the pull request
+
+concurrency:
+  group: rosetta-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  draw:
+    # Pull requests from forks get no secrets and a read-only token: skip them.
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    env:
+      PR: ${{ github.event.pull_request.number }}
+      SHA: ${{ github.event.pull_request.head.sha }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Check out Rosetta
+        uses: actions/checkout@v4
+        with:
+          repository: mrarjona/rosetta
+          ref: develop
+          token: ${{ secrets.ROSETTA_TOKEN }}
+          path: rosetta
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: rosetta/package-lock.json
+
+      - name: Install Rosetta
+        run: npm ci --no-audit --no-fund
+        working-directory: rosetta
+
+      - name: Draw the pull request
+        run: |
+          mkdir work && cd work
+          node ../rosetta/src/cli.ts draw "${{ github.server_url }}/${{ github.repository }}/pull/$PR" --no-progress
+          ls -l rosetta-out
+
+      - name: Publish the drawing to rosetta-diagrams
+        id: publish
+        run: |
+          dir="pr-$PR/${SHA::7}"
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          if git ls-remote --exit-code --heads "$url" rosetta-diagrams >/dev/null; then
+            git clone -q --depth 1 --branch rosetta-diagrams "$url" pages
+          else
+            git init -q -b rosetta-diagrams pages && git -C pages remote add origin "$url"
+            touch pages/.nojekyll
+          fi
+          mkdir -p "pages/$dir" && cp work/rosetta-out/* "pages/$dir/"
+          cd pages && git add -A && git commit -q -m "Draw #$PR at ${SHA::7}" && git push -q origin rosetta-diagrams
+          owner="${{ github.repository_owner }}"; repo="${{ github.event.repository.name }}"
+          echo "png=https://raw.githubusercontent.com/${{ github.repository }}/rosetta-diagrams/$dir/diagram.png" >> "$GITHUB_OUTPUT"
+          echo "viewer=https://${owner,,}.github.io/$repo/$dir/diagram.html" >> "$GITHUB_OUTPUT"
+
+      - name: Comment on the pull request
+        env:
+          PNG: ${{ steps.publish.outputs.png }}
+          VIEWER: ${{ steps.publish.outputs.viewer }}
+        run: |
+          marker='<!-- rosetta-diagram -->'
+          {
+            echo "$marker"
+            echo "### Rosetta: the change, drawn"
+            echo
+            echo "[![The diagram of this pull request]($PNG)]($VIEWER)"
+            echo
+            echo "**[Open the interactive diagram]($VIEWER)** · drawn at ${SHA::7} · [run](${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }})"
+            echo
+            echo "<sub>The viewer may take a minute to appear while GitHub Pages deploys.</sub>"
+          } > body.md
+          id=$(gh api "repos/${{ github.repository }}/issues/$PR/comments" --paginate \
+            --jq "[.[] | select(.body | startswith(\"$marker\"))][0].id // empty")
+          if [ -n "$id" ]; then
+            gh api -X PATCH "repos/${{ github.repository }}/issues/comments/$id" -F body=@body.md >/dev/null
+          else
+            gh pr comment "$PR" --repo "${{ github.repository }}" --body-file body.md
+          fi
