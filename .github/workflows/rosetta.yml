@@ -1,5 +1,5 @@
 # Proof of concept: draw every pull request with Rosetta, from its sources, and show the diagram on it.
-# The PNG is embedded in the description, kept up to date, and the interactive viewer is served by GitHub Pages
+# One drawing per profile: each PNG is embedded in the description, kept up to date, and each interactive viewer is served by GitHub Pages
 # from the branch rosetta-diagrams. Needs the secret ROSETTA_TOKEN, a token that may read mrarjona/rosetta.
 name: rosetta
 
@@ -43,14 +43,29 @@ jobs:
         run: npm ci --no-audit --no-fund
         working-directory: rosetta
 
+      # The profiles given with --profile are read from the base branch, as the profile of the repository is
+      # read from the merge base, so that a pull request cannot change how it is drawn.
+      - name: Check out the profiles of the base branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.base.sha }}
+          path: repo
+          sparse-checkout: .rosetta
+
+      # One drawing per line: a folder, a title, and the options of rosetta draw. With no --profile, Rosetta
+      # draws with the profile of the repository, .rosetta/profile.yaml of the merge base.
       - name: Draw the pull request
         run: |
-          mkdir work && cd work
-          node ../rosetta/src/cli.ts draw "${{ github.server_url }}/${{ github.repository }}/pull/$PR" --no-progress
-          ls -l rosetta-out
+          cat > drawings.txt <<'EOF'
+          components|Components, in the notation of the shop|
+          services|Services in lanes, and their HTTP calls|--profile ../../repo/.rosetta/services.yaml
+          EOF
+          while IFS='|' read -r name title options; do
+            mkdir -p "work/$name" && (cd "work/$name" &&
+              node ../../rosetta/src/cli.ts draw "${{ github.server_url }}/${{ github.repository }}/pull/$PR" $options --no-progress < /dev/null)
+          done < drawings.txt
 
-      - name: Publish the drawing to rosetta-diagrams
-        id: publish
+      - name: Publish the drawings to rosetta-diagrams
         run: |
           dir="pr-$PR/${SHA::7}"
           git config --global user.name "github-actions[bot]"
@@ -62,26 +77,33 @@ jobs:
             git init -q -b rosetta-diagrams pages && git -C pages remote add origin "$url"
             touch pages/.nojekyll
           fi
-          mkdir -p "pages/$dir" && cp work/rosetta-out/* "pages/$dir/"
-          cd pages && git add -A && git commit -q -m "Draw #$PR at ${SHA::7}" && git push -q origin rosetta-diagrams
-          owner="${{ github.repository_owner }}"; repo="${{ github.event.repository.name }}"
-          echo "png=https://raw.githubusercontent.com/${{ github.repository }}/rosetta-diagrams/$dir/diagram.png" >> "$GITHUB_OUTPUT"
-          echo "viewer=https://${owner,,}.github.io/$repo/$dir/diagram.html" >> "$GITHUB_OUTPUT"
+          while IFS='|' read -r name title options; do
+            mkdir -p "pages/$dir/$name" && cp "work/$name/rosetta-out/"* "pages/$dir/$name/"
+          done < drawings.txt
+          (cd pages && git add -A && git commit -q -m "Draw #$PR at ${SHA::7}" && git push -q origin rosetta-diagrams)
 
-      - name: Put the diagram in the description of the pull request
+      - name: Put the diagrams in the description of the pull request
         env:
-          PNG: ${{ steps.publish.outputs.png }}
-          VIEWER: ${{ steps.publish.outputs.viewer }}
           RUN: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          dir="pr-$PR/${SHA::7}"
+          owner="${{ github.repository_owner }}"; repo="${{ github.event.repository.name }}"
           {
             echo "<!-- rosetta:start -->"
             echo "---"
             echo "### Rosetta: the change, drawn"
+            while IFS='|' read -r name title options; do
+              png="https://raw.githubusercontent.com/${{ github.repository }}/rosetta-diagrams/$dir/$name/diagram.png"
+              viewer="https://${owner,,}.github.io/$repo/$dir/$name/diagram.html"
+              echo
+              echo "#### $title"
+              echo
+              echo "[![$title]($png)]($viewer)"
+              echo
+              echo "**[Open the interactive diagram]($viewer)**"
+            done < drawings.txt
             echo
-            echo "[![The diagram of this pull request]($PNG)]($VIEWER)"
-            echo
-            echo "**[Open the interactive diagram]($VIEWER)** · drawn at ${SHA::7} · [run]($RUN)"
+            echo "Drawn at ${SHA::7} · [run]($RUN)"
             echo
             echo "<sub>Kept up to date by the workflow rosetta: what is written between these marks is replaced on every push, the rest of the description is left as it is.</sub>"
             echo "<!-- rosetta:end -->"

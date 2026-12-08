@@ -1,0 +1,9 @@
+version: 1
+id: reviewers
+title: Required reviewers
+data: reviewers.csv
+component: component
+metrics:
+  required:
+    title: Required reviewers
+    aggregate: max

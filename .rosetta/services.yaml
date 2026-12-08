@@ -1,0 +1,26 @@
+version: 1
+# A second drawing of each pull request, given with --profile: the services, the applications and the tools
+# that serve or call HTTP, in a lane for each top folder, each line leaving a box on one side and entering the
+# next on the other, the services as hexagons, the packages as cylinders, an HTTP call as a double line.
+diagram:
+  id: services-in-lanes
+  words:
+    name: Services in lanes, and their HTTP calls
+  nodes:
+    - { entity: component, where: { stereotype: [service, application, tool] }, items: [routes] }
+    - { entity: external, with: [declares], switch: { id: externals, start: changed, label: External entities } }
+  edges:
+    - { relation: calls, stereotype: «HTTP» }
+    - { relation: declares, as: use, stereotype: «use», verb: uses }
+  parts: false
+  group: none
+  notation:
+    id: lanes
+    layout: { lanes: directory, ports: sides, spacing: wide }
+    nodes:
+      component: { shape: hexagon }
+      external: { shape: cylinder }
+    edges:
+      calls: { line: double, arrow: filled }
+      use: { arrow: none, tail: filled-diamond }
+scope: changed+connected

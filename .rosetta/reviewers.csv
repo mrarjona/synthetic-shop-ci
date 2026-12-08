@@ -1,0 +1,5 @@
+component,required
+services/orders,2
+services/payments,2
+libs/shopcore,1
+libs/ui-kit,1
