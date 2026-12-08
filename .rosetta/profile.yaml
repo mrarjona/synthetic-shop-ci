@@ -1,44 +1,8 @@
 version: 1
 # The profile of the repository: every pull request is drawn with it, read from the merge base.
-# The component diagram of the functional view, each component in the shape of its stereotype and each kind
-# of line in its own ends; the components the change touched and those its connectors join to them; filled by
-# the lines changed, bordered by how often each was worked on, with the reviewers it requires written on it,
-# and each line as thick as the dependencies the change added to it.
-diagram:
-  id: shop-components
-  words:
-    name: Component diagram of the shop
-    title: UML component diagram (functional view), in the notation of the shop
-    about: "The components of the shop, each in the shape of its stereotype, the interfaces they provide and require, and how the change touches them."
-    line: connector
-    lines: connectors
-    item: interface
-    items: interfaces
-    interfaces: Interfaces no line reaches
-    unchanged: Unchanged connections
-  nodes:
-    - { entity: component, where: { kind: [functional] }, as: "{stereotype}", items: [interfaces], fold: true }
-    - { entity: component, as: "{kind}", items: [interfaces], fold: true, alone: true, switch: { id: apart, start: off, label: Outside the functional structure } }
-    - { entity: external, with: [declares], as: external, switch: { id: externals, start: changed, label: External entities } }
-  edges:
-    - { relation: uses, as: requires, verb: uses }
-    - { relation: calls, as: calls, verb: calls, stereotype: «HTTP» }
-    - { relation: declares, as: use, verb: uses, stereotype: «use» }
-  parts: true
-  group: none
-  notation:
-    id: shop
-    layout: { spacing: wide }
-    nodes:
-      application: { shape: oval }
-      library: { shape: hexagon }
-      service: { shape: rounded }
-      tool: { shape: diamond }
-      external: { shape: cylinder }
-    edges:
-      requires: { arrow: closed, tail: circle }
-      calls: { line: double, arrow: filled }
-      use: { arrow: none, tail: filled-diamond }
+# The UML component diagram of the functional view, as Rosetta draws it: the components the change touched and
+# those its connectors join to them, filled by the lines changed, bordered by how often each was worked on, with
+# the reviewers it requires written on it, and each connector as thick as the dependencies the change added to it.
 scope: changed+connected
 layers: [reviewers.yaml]
 encodings:
